@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  experimental: {
+    // Kök layout app/[lang] altında olduğu için eşleşmeyen adreslere özel 404
+    globalNotFound: true,
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [{ source: "/", destination: "/tr", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": {
