@@ -49,14 +49,14 @@ export function ServiceDetailCard({ lang, slug, service }: { lang: Locale; slug:
 /** Ana sayfa doktor kartı. Mobil tasarımdaki gibi üçü yan yana durur. */
 export function DoctorCard({ lang, doctor, photoAlt }: { lang: Locale; doctor: Doctor; photoAlt: string }) {
   return (
-    <article className="card card-hover reveal relative flex flex-col gap-2 p-2 md:gap-3 md:p-3 lg:col-span-4 lg:min-h-[200px] lg:flex-row lg:gap-9 lg:px-3 lg:py-[17px]">
+    <article className="group card card-hover reveal relative flex flex-col gap-2 p-2 md:gap-3 md:p-3 lg:col-span-4 lg:min-h-[200px] lg:flex-row lg:gap-9 lg:px-3 lg:py-[17px]">
       <Image
         src={`/images/${doctor.id}.webp`}
         alt={`${doctor.name} ${photoAlt}`}
         width={640}
         height={900}
         sizes="(min-width: 64rem) 116px, 33vw"
-        className="aspect-[116/163] w-full rounded-sm object-cover object-top lg:w-[116px]"
+        className="aspect-[116/163] w-full rounded-sm object-cover object-top transition-transform duration-500 ease-soft group-hover:scale-[1.04] lg:w-[116px]"
       />
       <div className="min-w-0 lg:pt-2">
         <h3 className="text-[0.8125rem] leading-snug font-medium md:text-lg">

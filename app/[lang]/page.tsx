@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { CSSProperties } from "react";
+import { CountUp } from "@/components/count-up";
 import { DoctorCard, ServiceCard } from "@/components/cards";
 import { ButtonLink, Icon } from "@/components/ui";
 import { getPage } from "@/lib/dictionaries";
@@ -17,14 +19,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <section className="page-container grid grid-cols-[1fr_42%] items-center gap-x-2 lg:h-[349px] lg:grid-cols-12 lg:items-start lg:gap-x-gutter">
         <div className="py-5 md:py-10 lg:col-span-6 lg:pt-[34px] lg:pb-0">
-          <h1 className="text-[1.3125rem] leading-tight font-bold md:text-4xl lg:text-h1">
+          <h1 className="hero-item text-[1.3125rem] leading-tight font-bold md:text-4xl lg:text-h1">
             {t.home.titleLines[0]}
             <br />
             {t.home.titleLines[1]}
           </h1>
-          <p className="mt-3 text-small text-body md:hidden">{t.home.leadMobile}</p>
-          <p className="mt-7 hidden max-w-[29rem] text-body md:block">{t.home.lead}</p>
-          <div className="mt-4 flex flex-wrap gap-3 md:mt-7 lg:gap-14">
+          <p style={{ "--i": 1 } as CSSProperties} className="hero-item mt-3 text-small text-body md:hidden">{t.home.leadMobile}</p>
+          <p style={{ "--i": 1 } as CSSProperties} className="hero-item mt-7 hidden max-w-[29rem] text-body md:block">{t.home.lead}</p>
+          <div style={{ "--i": 2 } as CSSProperties} className="hero-item mt-4 flex flex-wrap gap-3 md:mt-7 lg:gap-14">
             <ButtonLink href={`/${lang}${paths.contact}#form`} icon="calendar" className="lg:w-[164px]">{t.nav.book}</ButtonLink>
             <ButtonLink href={`/${lang}${paths.tour}`} icon="play" variant="outline" className="max-md:hidden lg:min-w-[206px]">
               {t.home.tourButton}
@@ -66,9 +68,20 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
       </section>
 
-      <section aria-labelledby="stats-title" className="bg-mint-soft py-8 lg:flex lg:h-[224px] lg:items-center lg:py-0">
+      <section aria-labelledby="stats-title" className="relative overflow-hidden bg-mint-soft py-8 lg:flex lg:h-[224px] lg:items-center lg:py-0">
         <h2 id="stats-title" className="sr-only">{t.home.statsTitle}</h2>
-        <ul className="page-container grid grid-cols-4 lg:grid-cols-12 lg:gap-x-gutter">
+        <svg viewBox="0 0 1440 224" preserveAspectRatio="none" aria-hidden="true" className="pulse-line absolute inset-0 size-full">
+          <path
+            pathLength={1}
+            d="M0 180h180l16-22 16 22h40l14 18 22-150 24 172 16-40h260l16-22 16 22h40l14 18 22-150 24 172 16-40h260l16-22 16 22h40l14 18 22-150 24 172 16-40h260"
+            fill="none"
+            stroke="#ccfbf1"
+            strokeWidth="4"
+            vectorEffect="non-scaling-stroke"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <ul className="page-container relative grid grid-cols-4 lg:grid-cols-12 lg:gap-x-gutter">
           {t.home.stats.map((stat) => (
             <li
               key={stat.label}
@@ -76,7 +89,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             >
               <Icon name={stat.icon} size={48} className="max-md:size-7" />
               <p className="flex flex-col font-heading font-medium">
-                <span className="text-lg leading-tight font-semibold text-brand md:text-h3">{stat.value}</span>
+                <span className="text-lg leading-tight font-semibold text-brand md:text-h3"><CountUp value={stat.value} /></span>
                 <span className="text-xs md:text-small lg:mt-1 lg:text-lead">{stat.label}</span>
               </p>
             </li>

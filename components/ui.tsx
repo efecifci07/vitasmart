@@ -5,12 +5,12 @@ import type { CSSProperties, ReactNode } from "react";
 /** Süs amaçlı ikon: yanındaki metin anlamı taşıdığı için alt boş bırakılır. */
 export function Icon({ name, size, className = "" }: { name: string; size: number; className?: string }) {
   return (
-    <Image src={`/icons/${name}.webp`} alt="" width={size} height={size} unoptimized style={{ "--icon": `${size}px` } as CSSProperties} className={`h-(--icon) w-(--icon) shrink-0 ${className}`} />
+    <Image src={`/icons/${name}.webp`} alt="" width={size} height={size} unoptimized style={{ "--icon": `${size}px` } as CSSProperties} className={`icon h-(--icon) w-(--icon) shrink-0 ${className}`} />
   );
 }
 
 const buttonBase =
-  "inline-flex min-h-12 items-center justify-center gap-4 rounded-button px-4 text-small font-medium transition duration-200 ease-soft active:scale-[0.97]";
+  "button inline-flex min-h-12 items-center justify-center gap-4 rounded-button px-4 text-small font-medium transition duration-200 ease-soft active:scale-[0.97]";
 
 export const buttonStyles = {
   primary: `${buttonBase} bg-brand text-white hover:bg-brand-dark focus-visible:bg-brand-dark disabled:bg-disabled disabled:text-disabled-text disabled:active:scale-100`,

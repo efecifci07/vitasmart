@@ -130,6 +130,38 @@
   }
 }
 
+@keyframes hero-item {
+  from {
+    transform: translateY(1.75rem);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  12% { transform: scale(1.18); }
+  24% { transform: scale(0.97); }
+  32% { transform: scale(1.1); }
+}
+
+@keyframes wiggle {
+  25% { transform: rotate(-10deg); }
+  60% { transform: rotate(8deg); }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes marker-pulse {
+  from { box-shadow: 0 0 0 0 rgb(17 94 89 / 0.55); }
+  to { box-shadow: 0 0 0 14px rgb(17 94 89 / 0); }
+}
+
+@keyframes panel-in {
+  from { transform: translateX(1rem); opacity: 0; }
+}
+
 @keyframes hero-in {
   from {
     transform: scale(0.95);
@@ -141,11 +173,51 @@
     animation: hero-in 700ms var(--ease-soft);
   }
 
+  /* Hero metinleri sırayla yerine oturur */
+  .hero-item {
+    animation: hero-item 650ms var(--ease-soft) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  /* Kart hover'ında ikon kalp gibi atar, düğme ikonu hafifçe sallanır */
+  .card-hover:hover .icon {
+    animation: heartbeat 900ms ease-in-out 2;
+  }
+
+  .button:hover .icon {
+    animation: wiggle 450ms ease-in-out;
+  }
+
+  /* 3D odadaki işaretçiler: dikkat çekmek için birkaç kez parlar */
+  .marker {
+    animation: marker-pulse 1.4s ease-out 4;
+  }
+
+  .panel-in {
+    animation: panel-in 350ms var(--ease-soft);
+  }
+
   @supports (animation-timeline: view()) {
     .reveal {
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation-range: entry 0% entry 80%;
+    }
+
+    .reveal:nth-child(2) {
+      animation-range: entry 10% entry 90%;
+    }
+
+    .reveal:nth-child(n + 3) {
+      animation-range: entry 20% entry 100%;
+    }
+
+    /* İstatistiklerin arkasındaki nabız çizgisi kaydırdıkça çizilir */
+    .pulse-line path {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
     }
   }
 }
