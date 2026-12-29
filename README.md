@@ -11,6 +11,7 @@ VitaSmart, Web Tasarımının Temelleri dersi final projesidir. Grafik Animasyon
 - [Next.js 16](https://nextjs.org) (App Router, statik üretim) ve React 19
 - TypeScript
 - Tailwind CSS 4
+- Three.js (sanal turdaki 3D muayene odası)
 - Plus Jakarta Sans ve Inter (`next/font`)
 
 ## Sayfalar

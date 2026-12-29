@@ -26,7 +26,7 @@ export function TourSlider({ t }: { t: Dictionary["tour"] }) {
   };
 
   return (
-    <section aria-roledescription="carousel" aria-label={t.sliderLabel} className="mt-8 lg:mt-12">
+    <section aria-roledescription="carousel" aria-label={t.sliderLabel} className="mt-5">
       <div
         ref={track}
         tabIndex={0}
@@ -43,7 +43,7 @@ export function TourSlider({ t }: { t: Dictionary["tour"] }) {
           <figure key={room.id} aria-hidden={i !== index} className="w-full shrink-0 snap-center">
             <RoomArt id={room.id} alt={room.alt} />
             <figcaption className="p-5 lg:p-6">
-              <h2 className="text-h3">{room.name}</h2>
+              <h3 className="text-h3">{room.name}</h3>
               <p className="mt-2 text-body">{room.text}</p>
             </figcaption>
           </figure>
