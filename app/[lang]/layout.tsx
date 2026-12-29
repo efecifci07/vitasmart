@@ -11,6 +11,9 @@ import "../globals.css";
 export const metadata: Metadata = { metadataBase: new URL(siteUrl) };
 export const viewport: Viewport = { themeColor: "#0d9488" };
 
+// /tr ve /en dışındaki ilk segmentler global-not-found sayfasına düşer
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
