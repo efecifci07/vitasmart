@@ -257,6 +257,10 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  // Eşyalar yer değiştirmediği için gölgeler bir kez hesaplanır
+  renderer.shadowMap.autoUpdate = false;
+  renderer.shadowMap.needsUpdate = true;
+  const smallScreen = window.matchMedia("(max-width: 47.99rem)").matches;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
@@ -264,7 +268,7 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   const sun = new THREE.DirectionalLight("#fff4e0", 2.4);
   sun.position.set(3.5, 9, 5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1536, 1536);
+  sun.shadow.mapSize.setScalar(smallScreen ? 1024 : 1536);
   sun.shadow.radius = 4;
   sun.shadow.normalBias = 0.03;
   Object.assign(sun.shadow.camera, { left: -5.5, right: 5.5, top: 5.5, bottom: -5.5, far: 22 });
@@ -375,7 +379,7 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   function resize() {
     width = canvas.clientWidth || 1;
     height = canvas.clientHeight || 1;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, smallScreen ? 1.5 : 2));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -387,7 +391,11 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
 
   const projected = new THREE.Vector3();
   const clock = new THREE.Timer();
-  function frame() {
+  let lastDraw = 0;
+  function frame(now: number) {
+    // Kamera dururken saniyede 30 kare yeterli
+    if (!dirty && !goal && now - lastDraw < 30) return;
+    lastDraw = now;
     clock.update();
     const delta = Math.min(clock.getDelta(), 0.05);
     const time = clock.getElapsed();
@@ -414,10 +422,17 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   camera.position.set(0.5, 26, 9);
   resize();
   if (reducedMotion) moveCamera(1);
-  visibility.observe(canvas);
-  sizes.observe(canvas);
+
+  // Shader'lar sayfayı kilitlemeden derlenir, çizim ondan sonra başlar
+  let disposed = false;
+  const ready = renderer.compileAsync(scene, camera).then(() => {
+    if (disposed) return;
+    visibility.observe(canvas);
+    sizes.observe(canvas);
+  });
 
   return {
+    ready,
     select(id: StationId | null) {
       selected = id;
       ring.visible = id !== null;
@@ -437,6 +452,7 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
       aim();
     },
     dispose() {
+      disposed = true;
       renderer.setAnimationLoop(null);
       visibility.disconnect();
       sizes.disconnect();
@@ -447,7 +463,7 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh) object.geometry.dispose();
       });
-      renderer.dispose();
+      void ready.finally(() => renderer.dispose());
     },
   };
 }
