@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VitaSmart: Akıllı Klinik Web Sitesi
 
-## Getting Started
+VitaSmart, Web Tasarımının Temelleri dersi final projesidir. Grafik Animasyon 1 dersinde Photoshop ile hazırlanan web ve mobil arayüz tasarımının çalışan, responsive ve iki dilli (Türkçe / İngilizce) siteye dönüştürülmüş halidir.
 
-First, run the development server:
+> Bu bir öğrenci projesidir. Klinik, doktorlar ve iletişim bilgileri örnektir; iletişim formu veri göndermez.
+
+**Canlı site:** _yayınlandıktan sonra eklenecek_
+
+## Teknolojiler
+
+- [Next.js 16](https://nextjs.org) (App Router, statik üretim) ve React 19
+- TypeScript
+- Tailwind CSS 4
+- Plus Jakarta Sans ve Inter (`next/font`)
+
+## Sayfalar
+
+| Sayfa | Türkçe | İngilizce |
+| --- | --- | --- |
+| Ana sayfa | `/tr` | `/en` |
+| Hizmetler | `/tr/hizmetler` | `/en/hizmetler` |
+| Hizmet detayları | `/tr/hizmetler/tele-tip`, `check-up`, `ai-on-degerlendirme` | `/en/hizmetler/...` |
+| Doktorlar | `/tr/doktorlar` | `/en/doktorlar` |
+| Sanal tur | `/tr/sanal-tur` | `/en/sanal-tur` |
+| İletişim | `/tr/iletisim` | `/en/iletisim` |
+| Hasta rehberi | `/tr/hasta-rehberi` | `/en/hasta-rehberi` |
+| 404 | bilinmeyen tüm adresler | bilinmeyen tüm adresler |
+
+## Kurulum
+
+Node.js 20.9 veya üzeri gerekir.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Site http://localhost:3000 adresinde açılır. Üretim sürümü için:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Vercel dışında yayınlarken canlı adresi `NEXT_PUBLIC_SITE_URL` ortam değişkeniyle verin. Sitemap, canonical ve Open Graph adresleri bu değeri kullanır.
 
-## Learn More
+## Proje yapısı
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/globals.css        Stil rehberi: renk, font, boşluk ve köşe değerleri
+app/[lang]/            Sayfalar (tr ve en)
+components/            Header, footer, kart, düğme, form, slider
+lib/dictionaries/      Türkçe ve İngilizce metinler
+lib/site.ts            Adresler ve sayfa metadata yardımcıları
+public/                WebP görseller, ikonlar, Open Graph görselleri
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Kaynaklar
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fotoğraflar: [Pexels](https://www.pexels.com)
+- Yapay zekâ aracı: Claude Code, [impeccable](https://impeccable.style) skill'i ile
