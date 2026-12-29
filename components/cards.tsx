@@ -35,7 +35,7 @@ export function ServiceDetailCard({ lang, slug, service }: { lang: Locale; slug:
     <article className="card card-hover reveal flex flex-col p-5 lg:col-span-4 lg:min-h-[260px]">
       <Icon name={service.icon} size={56} />
       <h3 className="mt-3 text-h3">
-        <Link href={`/${lang}${servicePath(slug)}`} className="hover:underline">{service.name}</Link>
+        <Link href={`/${lang}${servicePath(slug)}`} className="relative after:absolute after:inset-x-0 after:-inset-y-2 hover:underline">{service.name}</Link>
       </h3>
       <p className="mt-4 mb-4 text-small text-body lg:mb-2 lg:leading-[1.2]">{service.text}</p>
       <ButtonLink href={`/${lang}${href}`} className="mt-auto w-full justify-between! px-8 lg:min-h-10">
