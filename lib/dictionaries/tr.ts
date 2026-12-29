@@ -119,7 +119,7 @@ const tr = {
           "Teşhis yerine geçmeyen, şeffaf yönlendirme",
         ],
         steps: [
-          { title: "Şikayetinizi seçin", text: "Aşağıdaki listeden size en yakın seçeneği işaretleyin." },
+          { title: "Şikayetinizi seçin", text: "Yukarıdaki listeden size en yakın seçeneği işaretleyin." },
           { title: "Yönlendirmenizi görün", text: "Araç, başvurabileceğiniz branşı ve doktoru önerir." },
           { title: "Randevunuzu alın", text: "Kesin değerlendirme için doktorunuzla görüşün." },
         ],

@@ -121,7 +121,7 @@ const en: Dictionary = {
           "Transparent guidance that does not replace a diagnosis",
         ],
         steps: [
-          { title: "Choose your complaint", text: "Pick the closest option from the list below." },
+          { title: "Choose your complaint", text: "Pick the closest option from the list above." },
           { title: "See your guidance", text: "The tool suggests a specialty and a doctor." },
           { title: "Book your visit", text: "See your doctor for a full assessment." },
         ],

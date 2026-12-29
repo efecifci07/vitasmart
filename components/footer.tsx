@@ -95,7 +95,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary["footer"] }) {
         </section>
 
         <section className="col-span-2 md:col-span-1 lg:col-span-3">
-          <h2 className={`${headingStyle} whitespace-nowrap lg:tracking-tight`}>{t.trust}</h2>
+          <h2 className={`${headingStyle} xl:whitespace-nowrap xl:tracking-tight`}>{t.trust}</h2>
           <p className="mt-4 max-w-[15rem]">{t.trustText}</p>
           <p className="mt-7 flex h-[70px] max-w-[243px] items-center gap-3 bg-[#e5f6f0] px-3.5 leading-[1.6] font-medium text-ink">
             <Svg className="size-9 text-brand-dark"><path d="M12 3c2.500 1.800 5 2.500 8 2.500V12c0 4.500-3.500 7.500-8 9-4.500-1.500-8-4.500-8-9V5.500C7 5.500 9.500 4.800 12 3Z" /><path d="m8.500 12 2.500 2.500 4.500-4.500" /></Svg>
@@ -106,8 +106,8 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary["footer"] }) {
 
       <div className="border-t-2 border-rule">
         <div className="page-container flex flex-col items-center gap-x-6 gap-y-1 py-3 text-center md:flex-row md:justify-between lg:grid lg:grid-cols-12">
-          <p className="lg:col-span-6 lg:col-start-4 lg:text-center">{t.copyright}</p>
-          <ul className="flex items-center gap-4 whitespace-nowrap lg:col-span-3 lg:justify-between">
+          <p className="lg:col-span-5 lg:col-start-4 lg:text-center xl:col-span-6">{t.copyright}</p>
+          <ul className="flex items-center gap-4 whitespace-nowrap lg:col-span-4 lg:justify-between xl:col-span-3">
             <li><Link href={`/${lang}${paths.privacy}`} className="inline-flex min-h-11 items-center hover:underline">{t.privacy}</Link></li>
             <li aria-hidden="true">·</li>
             <li><Link href={`/${lang}${paths.terms}`} className="inline-flex min-h-11 items-center hover:underline">{t.terms}</Link></li>

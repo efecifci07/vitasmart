@@ -35,9 +35,9 @@
   --text-h3--line-height: 1.2;
   --text-h3--font-weight: 600;
   --text-lead: 1rem;
-  --text-lead--line-height: 1.25;
+  --text-lead--line-height: var(--leading-text);
   --text-small: 0.875rem;
-  --text-small--line-height: 1.25;
+  --text-small--line-height: var(--leading-text);
 
   /* Köşe yarıçapı */
   --radius-button: 0.75rem;
@@ -48,6 +48,17 @@
   --container-page: 69rem;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gövde metni: mobilde rahat okuma için 1.5, masaüstünde PSD değeri */
+:root {
+  --leading-text: 1.5;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --leading-text: 1.25;
+  }
 }
 
 @layer base {
@@ -121,7 +132,7 @@
 
 @keyframes hero-in {
   from {
-    transform: translateX(1.5rem);
+    transform: scale(0.95);
   }
 }
 
