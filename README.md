@@ -4,7 +4,7 @@ VitaSmart, Web Tasarımının Temelleri dersi final projesidir. Grafik Animasyon
 
 > Bu bir öğrenci projesidir. Klinik, doktorlar ve iletişim bilgileri örnektir; iletişim formu veri göndermez.
 
-**Canlı site:** _yayınlandıktan sonra eklenecek_
+**Canlı site:** https://vitasmart-gamma.vercel.app
 
 ## Teknolojiler
 
