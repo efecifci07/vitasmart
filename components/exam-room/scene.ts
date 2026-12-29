@@ -253,7 +253,10 @@ function buildScale(g: THREE.Group) {
   box(g, [0.08, 0.16, 0.24], color.brand, [-0.17, 1.48, 0], 0.02);
 }
 
-export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Options) {
+/** Kurulumu parçalara böler; arada tarayıcı kullanıcıya yanıt verebilir. */
+const pause = () => new Promise<void>((resolve) => setTimeout(resolve));
+
+export async function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Options) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -261,6 +264,8 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   renderer.shadowMap.autoUpdate = false;
   renderer.shadowMap.needsUpdate = true;
   const smallScreen = window.matchMedia("(max-width: 47.99rem)").matches;
+
+  await pause();
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
@@ -277,6 +282,7 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   const room = new THREE.Group();
   scene.add(room);
   buildShell(room);
+  await pause();
 
   const groups = {} as Record<StationId, THREE.Group>;
   for (const id of stationIds) {
@@ -286,12 +292,16 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   }
   const chest = buildBed(groups.bed);
   const drawScreen = buildMonitor(groups.monitor);
+  await pause();
   buildCabinet(groups.cabinet);
   buildSink(groups.sink);
+  await pause();
   const doctorHead = buildDesk(groups.desk);
+  await pause();
   buildChairs(groups.chairs);
   buildScale(groups.scale);
   drawScreen(0);
+  await pause();
 
   // Seçilen bölümün altında yanan halka
   const ring = new THREE.Mesh(
@@ -424,15 +434,12 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
   if (reducedMotion) moveCamera(1);
 
   // Shader'lar sayfayı kilitlemeden derlenir, çizim ondan sonra başlar
-  let disposed = false;
-  const ready = renderer.compileAsync(scene, camera).then(() => {
-    if (disposed) return;
-    visibility.observe(canvas);
-    sizes.observe(canvas);
-  });
+  await pause();
+  await renderer.compileAsync(scene, camera);
+  visibility.observe(canvas);
+  sizes.observe(canvas);
 
   return {
-    ready,
     select(id: StationId | null) {
       selected = id;
       ring.visible = id !== null;
@@ -452,7 +459,6 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
       aim();
     },
     dispose() {
-      disposed = true;
       renderer.setAnimationLoop(null);
       visibility.disconnect();
       sizes.disconnect();
@@ -463,9 +469,9 @@ export function createExamRoom({ canvas, reducedMotion, onPick, onProject }: Opt
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh) object.geometry.dispose();
       });
-      void ready.finally(() => renderer.dispose());
+      renderer.dispose();
     },
   };
 }
 
-export type ExamRoomScene = ReturnType<typeof createExamRoom>;
+export type ExamRoomScene = Awaited<ReturnType<typeof createExamRoom>>;

@@ -36,7 +36,7 @@ export function ExamRoom({ lang, t, book }: { lang: Locale; t: Dictionary["tour"
     const load = () => import("./scene")
       .then(async ({ createExamRoom }) => {
         if (cancelled || !canvasRef.current) return;
-        scene.current = createExamRoom({
+        const room = await createExamRoom({
           canvas: canvasRef.current,
           reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           onPick: (id) => {
@@ -48,8 +48,9 @@ export function ExamRoom({ lang, t, book }: { lang: Locale; t: Dictionary["tour"
             if (marker) marker.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
           },
         });
-        await scene.current.ready;
-        if (!cancelled) setStatus("ready");
+        if (cancelled) return room.dispose(); // Kurulum bitmeden sayfadan çıkıldı
+        scene.current = room;
+        setStatus("ready");
       })
       .catch(() => !cancelled && setStatus("failed")); // WebGL yoksa çizim görünür kalır
     // Önce sayfa açılsın, 3D sahne tarayıcı boşa çıkınca yüklensin (Safari'de requestIdleCallback yok)
