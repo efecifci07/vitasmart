@@ -106,7 +106,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dictionary["footer"] }) {
 
       <div className="border-t-2 border-rule">
         <div className="page-container flex flex-col items-center gap-x-6 gap-y-1 py-3 text-center md:flex-row md:justify-between lg:grid lg:grid-cols-12">
-          <p className="lg:col-span-5 lg:col-start-4 lg:text-center xl:col-span-6">{t.copyright}</p>
+          <p className="lg:col-span-5 lg:col-start-4 lg:text-center xl:col-span-6 xl:col-start-4">{t.copyright}</p>
           <ul className="flex items-center gap-4 whitespace-nowrap lg:col-span-4 lg:justify-between xl:col-span-3">
             <li><Link href={`/${lang}${paths.privacy}`} className="inline-flex min-h-11 items-center hover:underline">{t.privacy}</Link></li>
             <li aria-hidden="true">·</li>
